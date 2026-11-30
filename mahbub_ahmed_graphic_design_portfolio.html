@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official Graphic Design Portfolio of Mahbub Ahmed — Graphic Designer & Visual Creative specializing in Brand Identity, Logo Design, Editorial Typography, and Visual Systems.">
+    <meta name="author" content="Mahbub Ahmed">
+    <title>Mahbub Ahmed — Graphic Designer & Visual Creative</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Editorial Typography: Cormorant Garamond (Display Serif) & Plus Jakarta Sans (Swiss Grotesque) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        alabaster: '#F8F6F1',
+                        paper: '#F1EDE4',
+                        sandstone: '#E3DCD0',
+                        taupe: '#9C9283',
+                        charcoal: '#2A2927',
+                        obsidian: '#111110',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial Baseline & Subtle Micro-Interactions */
+        body {
+            background-color: #F8F6F1;
+            color: #111110;
+            font-feature-settings: "kern" 1, "liga" 1;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Crisp Hairline Borders */
+        .hairline-b { border-bottom: 1px solid #DFD8CC; }
+        .hairline-t { border-top: 1px solid #DFD8CC; }
+        .hairline-all { border: 1px solid #DFD8CC; }
+
+        /* Subtle Editorial Link Underline */
+        .editorial-link {
+            position: relative;
+            display: inline-block;
+        }
+        .editorial-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .editorial-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Project Plate Hover Transition */
+        .project-plate .plate-visual {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .project-plate:hover .plate-visual {
+            transform: scale(1.025);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F8F6F1; }
+        ::-webkit-scrollbar-thumb { background: #C8BFB0; }
+        ::-webkit-scrollbar-thumb:hover { background: #111110; }
+    </style>
+</head>
+<body class="selection:bg-obsidian selection:text-alabaster">
+
+    <!-- =========================================================================
+         1. EDITORIAL HEADER & ACCESSIBLE NAVIGATION
+    ========================================================================== -->
+    <header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-xs hairline-b">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between">
+            <!-- Minimal Monogram & Wordmark -->
+            <a href="#top" class="flex items-center gap-3.5 group" aria-label="Mahbub Ahmed Home">
+                <span class="w-9 h-9 border border-obsidian flex items-center justify-center font-serif text-lg font-semibold tracking-tight group-hover:bg-obsidian group-hover:text-alabaster transition-colors duration-300">
+                    M
+                </span>
+                <div class="leading-tight">
+                    <span class="block font-sans text-xs font-semibold uppercase tracking-[0.22em] text-obsidian">Mahbub Ahmed</span>
+                    <span class="block font-sans text-[11px] text-taupe tracking-wide">Visual Communication</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-9 text-xs font-medium uppercase tracking-[0.16em] text-charcoal">
+                <a href="#about" class="editorial-link hover:text-obsidian">About</a>
+                <a href="#work" class="editorial-link hover:text-obsidian">Selected Work</a>
+                <a href="#case-study" class="editorial-link hover:text-obsidian">Case Study</a>
+                <a href="#capabilities" class="editorial-link hover:text-obsidian">Disciplines</a>
+                <a href="#process" class="editorial-link hover:text-obsidian">Process</a>
+                <a href="#contact" class="px-4 py-2 border border-obsidian text-obsidian hover:bg-obsidian hover:text-alabaster transition-colors duration-300">
+                    Inquire
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden px-3 py-2 border border-obsidian text-xs uppercase tracking-[0.18em] font-medium">
+                Menu
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <nav id="mobile-nav" aria-label="Mobile Navigation" class="hidden md:hidden bg-alabaster hairline-t px-6 py-6 space-y-4 text-xs uppercase tracking-[0.18em] font-medium">
+            <a href="#about" onclick="closeMobileMenu()" class="block py-1.5 text-charcoal hover:text-obsidian">01 / About Me</a>
+            <a href="#work" onclick="closeMobileMenu()" class="block py-1.5 text-charcoal hover:text-obsidian">02 / Selected Work</a>
+            <a href="#case-study" onclick="closeMobileMenu()" class="block py-1.5 text-charcoal hover:text-obsidian">03 / Brand Identity Showcase</a>
+            <a href="#capabilities" onclick="closeMobileMenu()" class="block py-1.5 text-charcoal hover:text-obsidian">04 / Creative Skills</a>
+            <a href="#process" onclick="closeMobileMenu()" class="block py-1.5 text-charcoal hover:text-obsidian">05 / Design Process</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block py-2 mt-2 text-center border border-obsidian text-obsidian">06 / Contact</a>
+        </nav>
+    </header>
+
+    <main id="top">
+
+        <!-- =====================================================================
+             2. HERO SECTION (EDITORIAL COVER)
+        ====================================================================== -->
+        <section class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-20 sm:pt-24 sm:pb-28 hairline-b">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end">
+                <div class="lg:col-span-9 space-y-7">
+                    <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.22em] text-taupe font-medium">
+                        <span>Mahbub Ahmed</span>
+                        <span class="w-6 h-px bg-taupe"></span>
+                        <span class="text-charcoal">Graphic Designer &amp; Visual Creative</span>
+                    </div>
+
+                    <h1 class="font-serif font-normal text-4xl sm:text-6xl lg:text-[74px] text-obsidian leading-[1.05] tracking-[-0.015em]">
+                        Designing Visual Experiences That Leave a <em class="italic font-normal">Lasting Impression.</em>
+                    </h1>
+
+                    <p class="font-sans text-base sm:text-lg text-charcoal/85 max-w-2xl leading-relaxed font-normal">
+                        Focused on clarity, typographic discipline, and purposeful visual systems. Crafting cohesive brand identities, editorial layouts, and contemporary communication assets built to endure beyond fleeting trends.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap items-center gap-5">
+                        <a href="#work" class="px-7 py-4 bg-obsidian text-alabaster text-xs uppercase tracking-[0.2em] font-medium hover:bg-charcoal transition-colors duration-300 inline-flex items-center gap-3">
+                            <span>View My Work</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#case-study" class="text-xs uppercase tracking-[0.18em] font-medium text-charcoal hover:text-obsidian editorial-link py-2">
+                            Explore Concept Case Study
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Colophon Block -->
+                <div class="lg:col-span-3 lg:border-l lg:border-sandstone lg:pl-8 space-y-5 text-xs">
+                    <div>
+                        <span class="block uppercase tracking-[0.2em] text-taupe mb-1">Practice</span>
+                        <p class="text-obsidian font-medium">Brand Identity, Print &amp; Digital Visual Design</p>
+                    </div>
+                    <div>
+                        <span class="block uppercase tracking-[0.2em] text-taupe mb-1">Design Philosophy</span>
+                        <p class="text-charcoal leading-relaxed">Form governed by grid structure, restraint, and intentional contrast.</p>
+                    </div>
+                    <div>
+                        <span class="block uppercase tracking-[0.2em] text-taupe mb-1">Availability</span>
+                        <p class="text-obsidian font-medium flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-obsidian"></span>
+                            <span>Open for Commissions &amp; Collaborations</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. ABOUT ME (AUTHENTIC & GROUNDED STATEMENT)
+        ====================================================================== -->
+        <section id="about" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28 hairline-b">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+                <div class="lg:col-span-4">
+                    <span class="block text-xs uppercase tracking-[0.22em] text-taupe mb-2">01 / Profile</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-obsidian font-normal leading-tight">
+                        About Me
+                    </h2>
+                </div>
+
+                <div class="lg:col-span-8 space-y-6 text-base sm:text-[17px] text-charcoal leading-[1.8]">
+                    <p>
+                        I am <strong class="font-semibold text-obsidian">Mahbub Ahmed</strong>, a Graphic Designer and Visual Creative dedicated to translating ideas into structured, memorable visual communication. My practice is rooted in the belief that strong graphic design is never accidental—it is the result of careful observation, clear hierarchy, and respect for negative space.
+                    </p>
+                    <p>
+                        My core interests lie at the intersection of <strong class="font-medium text-obsidian">brand identity systems, editorial typography, digital graphic design, and visual problem-solving</strong>. Whether constructing a minimal corporate mark, orchestrating a cohesive social media campaign, or composing a print poster, I approach every brief with analytical curiosity and disciplined craft.
+                    </p>
+                    <p>
+                        Committed to continuous learning and refinement, I treat every project as an opportunity to sharpen visual sensitivity—balancing classical design principles with contemporary digital execution so every deliverable communicates with quiet authority.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. SELECTED WORK (8 CURATED ART-DIRECTED PROJECTS)
+        ====================================================================== -->
+        <section id="work" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28 hairline-b">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div>
+                    <span class="block text-xs uppercase tracking-[0.22em] text-taupe mb-2">02 / Curated Archive</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-obsidian font-normal">Selected Work</h2>
+                </div>
+
+                <!-- Category Filter Controls -->
+                <div role="tablist" aria-label="Filter projects by discipline" class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.15em]">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn px-3.5 py-2 bg-obsidian text-alabaster font-medium transition-colors">All (08)</button>
+                    <button onclick="filterProjects('branding')" data-filter="branding" class="filter-btn px-3.5 py-2 border border-sandstone text-charcoal hover:border-obsidian transition-colors">Identity &amp; Print</button>
+                    <button onclick="filterProjects('digital')" data-filter="digital" class="filter-btn px-3.5 py-2 border border-sandstone text-charcoal hover:border-obsidian transition-colors">Campaign &amp; Digital</button>
+                </div>
+            </div>
+
+            <!-- 8-Project Architectural Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
+
+                <!-- PROJECT 01: Premium Brand Identity Design -->
+                <article data-category="branding" onclick="openProjectModal(0)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-[#161615] overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-8">
+                        <div class="plate-visual w-full h-full flex flex-col items-center justify-center border border-[#2E2D2A] p-6 text-center">
+                            <svg class="w-16 h-16 mb-4 text-[#E3DCD0]" viewBox="0 0 80 80" fill="none">
+                                <rect x="14" y="14" width="52" height="52" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M40 14V66M14 40H66" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2"/>
+                                <circle cx="40" cy="40" r="14" stroke="#C5A880" stroke-width="1.5"/>
+                            </svg>
+                            <span class="font-serif text-2xl tracking-[0.28em] text-[#F8F6F1] uppercase">Vespera</span>
+                            <span class="text-[10px] uppercase tracking-[0.35em] text-[#9C9283] mt-1.5">Architectural Atelier</span>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-[#9C9283]">Plate 01</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Premium Brand Identity Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Identity System</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Complete visual identity for Vespera Architectural Atelier, built around proportional grid geometry, custom serif wordmark, and warm monochrome stationery.
+                    </p>
+                </article>
+
+                <!-- PROJECT 02: Corporate Logo Design -->
+                <article data-category="branding" onclick="openProjectModal(1)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-paper overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-8">
+                        <div class="plate-visual w-full h-full flex items-center justify-center">
+                            <div class="grid grid-cols-2 gap-8 items-center">
+                                <div class="w-28 h-28 bg-obsidian flex items-center justify-center">
+                                    <svg class="w-14 h-14 text-alabaster" viewBox="0 0 64 64" fill="none">
+                                        <path d="M14 48V16L32 36L50 16V48" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
+                                        <line x1="14" y1="54" x2="50" y2="54" stroke="#C5A880" stroke-width="2.5"/>
+                                    </svg>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <span class="block font-sans text-lg font-semibold tracking-[0.24em] text-obsidian uppercase">MONOLITH</span>
+                                    <span class="block text-[10px] uppercase tracking-[0.26em] text-taupe">Capital &amp; Advisory</span>
+                                    <div class="pt-2 flex gap-1.5">
+                                        <span class="w-4 h-1 bg-obsidian"></span>
+                                        <span class="w-2 h-1 bg-taupe"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-taupe">Plate 02</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Corporate Logo Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Logomark &amp; Grid</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        A structural monogram and corporate logotype engineered for Monolith Capital, emphasizing institutional permanence, optical balance, and monochrome legibility.
+                    </p>
+                </article>
+
+                <!-- PROJECT 03: Social Media Campaign Design -->
+                <article data-category="digital" onclick="openProjectModal(2)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-[#EAE4D8] overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-6 sm:p-10">
+                        <div class="plate-visual grid grid-cols-3 gap-3 w-full max-w-md">
+                            <div class="aspect-[4/5] bg-obsidian text-alabaster p-3 flex flex-col justify-between">
+                                <span class="text-[8px] uppercase tracking-widest text-taupe">01 / Editorial</span>
+                                <p class="font-serif text-sm leading-tight">Quiet Luxury in Everyday Objects</p>
+                                <span class="w-4 h-px bg-sandstone"></span>
+                            </div>
+                            <div class="aspect-[4/5] bg-alabaster text-obsidian p-3 border border-sandstone flex flex-col justify-between translate-y-3">
+                                <span class="text-[8px] uppercase tracking-widest text-taupe">02 / Form</span>
+                                <div class="w-10 h-10 rounded-full border border-obsidian mx-auto flex items-center justify-center font-serif italic text-xs">S/S</div>
+                                <span class="text-[8px] uppercase tracking-wider text-center">Collection</span>
+                            </div>
+                            <div class="aspect-[4/5] bg-charcoal text-alabaster p-3 flex flex-col justify-between">
+                                <span class="text-[8px] uppercase tracking-widest text-taupe">03 / Craft</span>
+                                <p class="font-serif italic text-sm leading-tight">Curated Capsule Series</p>
+                                <span class="text-[8px] uppercase tracking-widest text-sandstone">Explore →</span>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-charcoal">Plate 03</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Social Media Campaign Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Digital Series</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Multi-slide editorial carousel system created for a contemporary lifestyle capsule launch, unifying serif headlines with disciplined modular pacing.
+                    </p>
+                </article>
+
+                <!-- PROJECT 04: Editorial Poster Design -->
+                <article data-category="branding" onclick="openProjectModal(3)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-[#1E1D1B] overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-6">
+                        <div class="plate-visual w-48 sm:w-52 aspect-[1/1.414] bg-[#F8F6F1] text-obsidian p-4 shadow-sm flex flex-col justify-between">
+                            <div class="flex justify-between items-start text-[7px] uppercase tracking-widest text-taupe border-b border-sandstone pb-1.5">
+                                <span>Exhibition No. 04</span>
+                                <span>2026</span>
+                            </div>
+                            <div class="my-auto py-2">
+                                <p class="font-serif text-xl leading-[0.95] tracking-tight">SWISS<br><em class="italic">TYPOGRAPHY</em><br>&amp; FORM</p>
+                                <div class="mt-3 w-12 h-12 rounded-full bg-obsidian"></div>
+                            </div>
+                            <div class="text-[6.5px] uppercase tracking-[0.18em] text-charcoal border-t border-obsidian pt-1.5 flex justify-between">
+                                <span>Gallery Hall B</span>
+                                <span>18:00 HRS</span>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-taupe">Plate 04</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Editorial Poster Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Print &amp; Typography</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Exhibition poster exploring asymmetric Swiss grid tension, high-contrast display typography, and stark geometric counter-forms for print reproduction.
+                    </p>
+                </article>
+
+                <!-- PROJECT 05: Business Card Design -->
+                <article data-category="branding" onclick="openProjectModal(4)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-paper overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-8">
+                        <div class="plate-visual relative w-full max-w-sm h-48">
+                            <!-- Back Card -->
+                            <div class="w-56 h-32 bg-obsidian text-alabaster p-4 flex flex-col justify-between absolute top-0 left-2 border border-charcoal">
+                                <span class="font-serif text-lg tracking-[0.25em] uppercase">AURELIA</span>
+                                <span class="text-[8px] uppercase tracking-[0.28em] text-taupe">Bespoke Interiors</span>
+                            </div>
+                            <!-- Front Card -->
+                            <div class="w-56 h-32 bg-alabaster text-obsidian p-4 flex flex-col justify-between absolute bottom-0 right-2 border border-obsidian">
+                                <div>
+                                    <p class="font-serif text-base font-semibold">Elena Vance</p>
+                                    <p class="text-[8px] uppercase tracking-[0.2em] text-taupe">Principal Director</p>
+                                </div>
+                                <div class="text-[8px] text-charcoal space-y-0.5 border-t border-sandstone pt-1.5">
+                                    <p>studio@aureliainteriors.com</p>
+                                    <p>42 Mercer Street, Suite 4B</p>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-taupe">Plate 05</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Business Card Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Print Collateral</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Duplex cotton-stock stationery pairing deep matte obsidian with warm unbleached paper, structured around generous margins and crisp typographic hierarchy.
+                    </p>
+                </article>
+
+                <!-- PROJECT 06: Marketing Flyer Design -->
+                <article data-category="branding" onclick="openProjectModal(5)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-[#E5DEC9] overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-6">
+                        <div class="plate-visual w-52 aspect-[1/1.4] bg-alabaster border border-charcoal/20 p-4 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[7px] uppercase tracking-[0.25em] text-taupe block mb-1">Seasonal Monograph</span>
+                                <h4 class="font-serif text-lg leading-tight text-obsidian">Artisan Roast &amp; Botanical Tea</h4>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 my-2 border-y border-sandstone py-2">
+                                <div class="bg-paper p-2">
+                                    <span class="block font-serif text-xs font-semibold">Single Origin</span>
+                                    <span class="text-[7px] text-charcoal">Small-batch roasted beans</span>
+                                </div>
+                                <div class="bg-obsidian text-alabaster p-2">
+                                    <span class="block font-serif text-xs">Tasting Notes</span>
+                                    <span class="text-[7px] text-sandstone">Bergamot, cacao &amp; cedar</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-[7px] uppercase tracking-widest text-obsidian">
+                                <span>Autumn Menu</span>
+                                <span>No. 14</span>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-charcoal">Plate 06</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Marketing Flyer Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Editorial Print</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Two-column promotional print flyer designed for an artisanal roastery, organizing product storytelling into scannable editorial blocks without visual clutter.
+                    </p>
+                </article>
+
+                <!-- PROJECT 07: Product Advertisement Design -->
+                <article data-category="digital" onclick="openProjectModal(6)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-[#141413] overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-8">
+                        <div class="plate-visual w-full max-w-sm border border-[#2C2B28] p-5 flex items-center justify-between gap-4">
+                            <div class="space-y-2.5 text-left">
+                                <span class="text-[8px] uppercase tracking-[0.28em] text-[#C5A880]">Chronograph 01</span>
+                                <h4 class="font-serif text-xl text-alabaster leading-snug">Precision in Minimal Form.</h4>
+                                <p class="text-[9px] text-[#9C9283] leading-relaxed">Brushed titanium case with sapphire crystal face.</p>
+                                <span class="inline-block text-[8px] uppercase tracking-[0.2em] text-alabaster border-b border-[#C5A880] pb-0.5">Discover Series</span>
+                            </div>
+                            <!-- Minimalist Architectural Watch Silhouette -->
+                            <svg class="w-24 h-28 shrink-0" viewBox="0 0 90 110" fill="none">
+                                <rect x="33" y="4" width="24" height="24" fill="#2A2927"/>
+                                <rect x="33" y="82" width="24" height="24" fill="#2A2927"/>
+                                <circle cx="45" cy="55" r="28" fill="#1C1B19" stroke="#C5A880" stroke-width="1.5"/>
+                                <circle cx="45" cy="55" r="22" stroke="#4A4843" stroke-width="0.75"/>
+                                <line x1="45" y1="55" x2="45" y2="39" stroke="#F8F6F1" stroke-width="1.5"/>
+                                <line x1="45" y1="55" x2="57" y2="55" stroke="#C5A880" stroke-width="1.2"/>
+                            </svg>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-taupe">Plate 07</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Product Advertisement Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Commercial Key Visual</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Luxury timepiece key visual composed with dramatic dark-field contrast, warm metallic accents, and poised copy placement for print and digital placements.
+                    </p>
+                </article>
+
+                <!-- PROJECT 08: Digital Creative Design -->
+                <article data-category="digital" onclick="openProjectModal(7)" class="project-plate group cursor-pointer">
+                    <div class="aspect-[4/3] bg-paper overflow-hidden hairline-all mb-5 relative flex items-center justify-center p-7">
+                        <div class="plate-visual w-full max-w-md bg-alabaster border border-obsidian/20 p-4">
+                            <div class="flex items-center justify-between border-b border-sandstone pb-2 mb-3 text-[8px] uppercase tracking-widest text-taupe">
+                                <span>Kinetix Journal — Issue 09</span>
+                                <span>Digital Edition</span>
+                            </div>
+                            <div class="grid grid-cols-12 gap-3 items-center">
+                                <div class="col-span-7 space-y-2">
+                                    <h4 class="font-serif text-lg leading-tight text-obsidian">Architecture of Silence &amp; Light</h4>
+                                    <p class="text-[8.5px] text-charcoal leading-relaxed">An interactive digital lookbook exploring spatial rhythm and tactile materials.</p>
+                                    <span class="inline-block px-2.5 py-1 bg-obsidian text-alabaster text-[7.5px] uppercase tracking-widest">Read Feature</span>
+                                </div>
+                                <div class="col-span-5 aspect-[3/4] bg-[#DCD4C6] p-2.5 flex flex-col justify-end">
+                                    <div class="w-full h-1/2 bg-charcoal"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-[10px] font-mono uppercase tracking-widest text-taupe">Plate 08</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 mb-2">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:underline underline-offset-4">Digital Creative Design</h3>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-taupe shrink-0">Editorial Web Visual</span>
+                    </div>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Digital editorial feature layout designed for an online architecture journal, translating classic book-making proportions into a responsive screen experience.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. BRAND IDENTITY SHOWCASE (COMPLETE CONCEPT CASE STUDY)
+        ====================================================================== -->
+        <section id="case-study" class="bg-paper hairline-b py-20 sm:py-28">
+            <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+                
+                <!-- Case Study Header & Explicit Concept Label -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 hairline-b">
+                    <div class="space-y-3">
+                        <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-obsidian text-[11px] uppercase tracking-[0.2em] font-semibold text-obsidian bg-alabaster">
+                            <span>Concept Project</span>
+                            <span>•</span>
+                            <span>Brand Identity Case Study</span>
+                        </div>
+                        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-obsidian font-normal">
+                            SOLÈNE BOTANICALS
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal max-w-2xl leading-relaxed">
+                            A comprehensive fictional brand identity concept developed to demonstrate end-to-end visual system architecture—spanning logomark construction, editorial typography, tactile packaging, and digital communication.
+                        </p>
+                    </div>
+
+                    <div class="text-xs uppercase tracking-[0.18em] text-taupe space-y-1 lg:text-right">
+                        <p><strong class="text-obsidian">Sector:</strong> Botanical Apothecary &amp; Skincare</p>
+                        <p><strong class="text-obsidian">Scope:</strong> Identity, Typography, Packaging, Social</p>
+                    </div>
+                </div>
+
+                <!-- Row 1: Primary Logo, Typography & Color System -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-12 hairline-b">
+                    
+                    <!-- Primary Logomark & Construction -->
+                    <div class="lg:col-span-5 bg-alabaster hairline-all p-8 flex flex-col justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-taupe">01 / Primary Logomark &amp; Wordmark</span>
+                        <div class="my-10 flex flex-col items-center justify-center text-center">
+                            <svg class="w-20 h-20 mb-5 text-obsidian" viewBox="0 0 80 80" fill="none">
+                                <circle cx="40" cy="40" r="32" stroke="currentColor" stroke-width="1"/>
+                                <path d="M40 14C40 28 28 40 14 40C28 40 40 52 40 66C40 52 52 40 66 40C52 40 40 28 40 14Z" stroke="currentColor" stroke-width="1.2"/>
+                                <circle cx="40" cy="40" r="3" fill="#111110"/>
+                            </svg>
+                            <span class="font-serif text-3xl tracking-[0.3em] text-obsidian uppercase">SOLÈNE</span>
+                            <span class="text-[10px] uppercase tracking-[0.35em] text-taupe mt-1">Botanicals • Paris / Sylhet</span>
+                        </div>
+                        <p class="text-xs text-charcoal leading-relaxed">
+                            Constructed on a symmetrical four-point botanical star enclosed within a hairline circle—symbolizing balance between raw botanical extraction and clinical formulation.
+                        </p>
+                    </div>
+
+                    <!-- Typography Specimen -->
+                    <div class="lg:col-span-4 bg-alabaster hairline-all p-8 flex flex-col justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-taupe">02 / Typographic Hierarchy</span>
+                        <div class="my-6 space-y-5">
+                            <div class="pb-4 hairline-b">
+                                <span class="text-[10px] uppercase tracking-widest text-taupe block mb-1">Display Serif — Cormorant Garamond</span>
+                                <p class="font-serif text-3xl text-obsidian">Aa Bb Cc 0123</p>
+                                <p class="font-serif italic text-lg text-charcoal mt-1">Editorial headlines &amp; apothecary labels</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-taupe block mb-1">Utility Sans — Plus Jakarta Sans</span>
+                                <p class="font-sans text-lg font-medium tracking-wide text-obsidian">Aa Bb Cc 0123</p>
+                                <p class="font-sans text-xs text-charcoal mt-1 leading-relaxed">Ingredient lists, dosage instructions, and clean digital interface navigation.</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] text-taupe">Tracked uppercase captions paired with classical serif headlines.</span>
+                    </div>
+
+                    <!-- Color Palette Specification -->
+                    <div class="lg:col-span-3 bg-alabaster hairline-all p-8 flex flex-col justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-taupe">03 / Color System</span>
+                        <div class="my-6 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 bg-[#111110] border border-obsidian shrink-0"></span>
+                                <div class="text-xs">
+                                    <p class="font-semibold text-obsidian">Obsidian Ink</p>
+                                    <p class="font-mono text-[11px] text-taupe">#111110</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 bg-[#F8F6F1] border border-sandstone shrink-0"></span>
+                                <div class="text-xs">
+                                    <p class="font-semibold text-obsidian">Raw Alabaster</p>
+                                    <p class="font-mono text-[11px] text-taupe">#F8F6F1</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 bg-[#D8CFC0] border border-sandstone shrink-0"></span>
+                                <div class="text-xs">
+                                    <p class="font-semibold text-obsidian">Warm Clay</p>
+                                    <p class="font-mono text-[11px] text-taupe">#D8CFC0</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 bg-[#5C6158] border border-sandstone shrink-0"></span>
+                                <div class="text-xs">
+                                    <p class="font-semibold text-obsidian">Dried Sage</p>
+                                    <p class="font-mono text-[11px] text-taupe">#5C6158</p>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] text-taupe">Earth-derived neutral tones designed for uncoated cotton paper.</span>
+                    </div>
+                </div>
+
+                <!-- Row 2: Packaging, Business Card & Social Media Applications -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
+
+                    <!-- Application 1: Apothecary Packaging Mockup -->
+                    <div class="bg-alabaster hairline-all p-7 flex flex-col justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-taupe mb-6">04 / Packaging Execution</span>
+                        <div class="py-6 flex items-end justify-center gap-5 bg-paper hairline-all mb-5">
+                            <!-- Amber Glass Dropper Bottle Vector -->
+                            <svg class="w-20 h-40" viewBox="0 0 80 160" fill="none">
+                                <rect x="33" y="8" width="14" height="22" rx="4" fill="#111110"/>
+                                <rect x="28" y="28" width="24" height="10" fill="#2A2927"/>
+                                <path d="M22 46C22 41 26 38 30 38H50C54 38 58 41 58 46V146C58 150 55 153 51 153H29C25 153 22 150 22 146V46Z" fill="#3B2E25"/>
+                                <rect x="24" y="64" width="32" height="68" fill="#F8F6F1"/>
+                                <text x="40" y="84" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="8" letter-spacing="2" fill="#111110">SOLÈNE</text>
+                                <line x1="30" y1="90" x2="50" y2="90" stroke="#9C9283" stroke-width="0.6"/>
+                                <text x="40" y="102" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4.5" fill="#2A2927">NEROLI SERUM</text>
+                                <text x="40" y="122" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="4" fill="#9C9283">30 ML / 1.0 FL OZ</text>
+                            </svg>
+                            <!-- Outer Folding Carton -->
+                            <div class="w-24 h-36 bg-[#E6DFD3] border border-charcoal/25 p-3 flex flex-col justify-between text-center">
+                                <span class="font-serif text-[10px] tracking-[0.22em] text-obsidian uppercase">SOLÈNE</span>
+                                <div class="space-y-1">
+                                    <span class="block text-[7px] uppercase tracking-widest text-charcoal">Botanical</span>
+                                    <span class="block font-serif italic text-xs text-obsidian">Neroli Elixir</span>
+                                </div>
+                                <span class="text-[6px] uppercase tracking-widest text-taupe border-t border-taupe/40 pt-1">Formula No. 07</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-charcoal leading-relaxed">
+                            Minimalist wrap-around cotton labels paired with uncoated folding cartons, prioritizing clear dosage typography and batch numbering.
+                        </p>
+                    </div>
+
+                    <!-- Application 2: Business Card Execution -->
+                    <div class="bg-alabaster hairline-all p-7 flex flex-col justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-taupe mb-6">05 / Business Card System</span>
+                        <div class="py-8 px-4 bg-paper hairline-all mb-5 flex flex-col items-center justify-center gap-3">
+                            <div class="w-full max-w-[230px] bg-obsidian text-alabaster p-4 flex items-center justify-between">
+                                <span class="font-serif text-sm tracking-[0.26em]">SOLÈNE</span>
+                                <span class="w-4 h-4 rounded-full border border-sandstone"></span>
+                            </div>
+                            <div class="w-full max-w-[230px] bg-alabaster text-obsidian p-4 border border-obsidian/30 flex justify-between items-end">
+                                <div>
+                                    <p class="font-serif text-sm font-semibold">Claire Moreau</p>
+                                    <p class="text-[8px] uppercase tracking-[0.18em] text-taupe">Formulation Lead</p>
+                                </div>
+                                <span class="text-[8px] text-charcoal">solenebotanicals.com</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-charcoal leading-relaxed">
+                            Double-sided 600gsm letterpress cards featuring blind-debossed emblem detailing on the obverse and structured contact alignment on the reverse.
+                        </p>
+                    </div>
+
+                    <!-- Application 3: Social Media System -->
+                    <div class="bg-alabaster hairline-all p-7 flex flex-col justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-taupe mb-6">06 / Social Media Application</span>
+                        <div class="py-6 px-4 bg-paper hairline-all mb-5 flex items-center justify-center">
+                            <div class="w-44 aspect-[4/5] bg-[#5C6158] text-alabaster p-4 flex flex-col justify-between">
+                                <div class="flex justify-between items-center text-[7px] uppercase tracking-widest text-sandstone">
+                                    <span>SOLÈNE</span>
+                                    <span>Journal</span>
+                                </div>
+                                <div class="border border-alabaster/30 p-3 text-center my-auto">
+                                    <p class="font-serif italic text-base leading-snug">“Rituals rooted in botanical stillness.”</p>
+                                </div>
+                                <span class="text-[7px] uppercase tracking-[0.2em] text-center text-sandstone">Cold-Pressed Collection</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-charcoal leading-relaxed">
+                            Cohesive social grid templates balancing editorial quote plates, ingredient spotlight cards, and calm muted-sage tonal continuity.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. CREATIVE SKILLS & CORE COMPETENCIES
+        ====================================================================== -->
+        <section id="capabilities" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28 hairline-b">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4 space-y-3">
+                    <span class="block text-xs uppercase tracking-[0.22em] text-taupe">04 / Capabilities</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-obsidian font-normal">Creative Skills</h2>
+                    <p class="text-sm text-charcoal/85 leading-relaxed">
+                        Technical fluency across industry-standard vector, raster, and layout tools paired with foundational art direction principles.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 border-t border-l border-sandstone">
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Adobe Photoshop</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">01 / Raster &amp; Retouch</span>
+                    </div>
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Adobe Illustrator</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">02 / Vector &amp; Identity</span>
+                    </div>
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Canva</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">03 / Rapid Brand Kits</span>
+                    </div>
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Brand Identity Design</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">04 / Visual Systems</span>
+                    </div>
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Logo Design</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">05 / Marks &amp; Geometry</span>
+                    </div>
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Social Media Graphics</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">06 / Campaign Layouts</span>
+                    </div>
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Poster &amp; Flyer Design</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">07 / Editorial Print</span>
+                    </div>
+                    <div class="p-6 border-r border-b border-sandstone flex items-baseline justify-between">
+                        <span class="font-serif text-xl text-obsidian">Visual Composition</span>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-taupe">08 / Grid &amp; Hierarchy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. DESIGN PROCESS (5-STAGE ARCHITECTURAL WORKFLOW)
+        ====================================================================== -->
+        <section id="process" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28 hairline-b">
+            <div class="mb-14">
+                <span class="block text-xs uppercase tracking-[0.22em] text-taupe mb-2">05 / Methodology</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-obsidian font-normal">Design Process</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-sandstone">
+                <!-- Step 1 -->
+                <div class="p-6 border-r border-b border-sandstone space-y-3">
+                    <span class="font-mono text-xs text-taupe">01</span>
+                    <h3 class="font-serif text-2xl text-obsidian">Research</h3>
+                    <p class="text-xs text-charcoal leading-relaxed">
+                        Understanding the brief, audience context, cultural nuances, and visual benchmarks before drawing a single line.
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="p-6 border-r border-b border-sandstone space-y-3">
+                    <span class="font-mono text-xs text-taupe">02</span>
+                    <h3 class="font-serif text-2xl text-obsidian">Concept Development</h3>
+                    <p class="text-xs text-charcoal leading-relaxed">
+                        Establishing a clear creative direction, narrative angle, and structural grid framework tailored to the message.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="p-6 border-r border-b border-sandstone space-y-3">
+                    <span class="font-mono text-xs text-taupe">03</span>
+                    <h3 class="font-serif text-2xl text-obsidian">Visual Exploration</h3>
+                    <p class="text-xs text-charcoal leading-relaxed">
+                        Sketching form studies, testing typographic pairings, and calibrating restrained color harmonies.
+                    </p>
+                </div>
+                <!-- Step 4 -->
+                <div class="p-6 border-r border-b border-sandstone space-y-3">
+                    <span class="font-mono text-xs text-taupe">04</span>
+                    <h3 class="font-serif text-2xl text-obsidian">Refinement</h3>
+                    <p class="text-xs text-charcoal leading-relaxed">
+                        Auditing optical kerning, alignment precision, scale legibility, and real-world mockup behavior.
+                    </p>
+                </div>
+                <!-- Step 5 -->
+                <div class="p-6 border-r border-b border-sandstone space-y-3">
+                    <span class="font-mono text-xs text-taupe">05</span>
+                    <h3 class="font-serif text-2xl text-obsidian">Final Delivery</h3>
+                    <p class="text-xs text-charcoal leading-relaxed">
+                        Packaging organized source files, print-ready press exports, and high-resolution digital assets.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             8. CONTACT SECTION (DIRECT & PROFESSIONAL)
+        ====================================================================== -->
+        <section id="contact" class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Direct Credentials -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div>
+                        <span class="block text-xs uppercase tracking-[0.22em] text-taupe mb-2">06 / Correspondence</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-obsidian font-normal leading-tight">
+                            Initiate a <em class="italic">Conversation.</em>
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal/85 mt-4 leading-relaxed max-w-md">
+                            Available for brand identity projects, editorial print commissions, and digital visual design collaborations.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5 pt-4 hairline-t text-sm">
+                        <div>
+                            <span class="block text-[11px] uppercase tracking-[0.2em] text-taupe mb-1">Designer</span>
+                            <p class="font-medium text-obsidian text-base">Mahbub Ahmed</p>
+                        </div>
+
+                        <div>
+                            <span class="block text-[11px] uppercase tracking-[0.2em] text-taupe mb-1">Direct Email</span>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <a href="mailto:ahmedmahbub2007business@gmail.com" class="font-medium text-obsidian editorial-link break-all">
+                                    ahmedmahbub2007business@gmail.com
+                                </a>
+                                <button onclick="copyEmailAddress()" class="px-2.5 py-1 text-[10px] uppercase tracking-widest border border-sandstone hover:border-obsidian text-charcoal transition-colors">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-[0.2em] text-taupe mb-1">GitHub</span>
+                                <a href="https://github.com/ahmedmahbub2007business-hue" target="_blank" rel="noopener noreferrer" class="font-medium text-obsidian editorial-link">
+                                    github.com/ahmedmahbub2007business-hue ↗
+                                </a>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-[0.2em] text-taupe mb-1">Live Portfolio</span>
+                                <a href="https://mahbubcraft.netlify.app/" target="_blank" rel="noopener noreferrer" class="font-medium text-obsidian editorial-link">
+                                    mahbubcraft.netlify.app ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimalist Inquiry Form -->
+                <div class="lg:col-span-6 bg-paper hairline-all p-7 sm:p-10">
+                    <h3 class="font-serif text-2xl text-obsidian mb-1">Project Inquiry</h3>
+                    <p class="text-xs text-charcoal mb-6">Send a direct note regarding your design requirements.</p>
+
+                    <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-5">
+                        <div>
+                            <label for="inq-name" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal mb-2">Your Name</label>
+                            <input type="text" id="inq-name" required class="w-full bg-alabaster border border-sandstone px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-obsidian transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="inq-email" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal mb-2">Email Address</label>
+                            <input type="email" id="inq-email" required placeholder="name@company.com" class="w-full bg-alabaster border border-sandstone px-4 py-3 text-sm text-obsidian placeholder:text-taupe/70 focus:outline-none focus:border-obsidian transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="inq-scope" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal mb-2">Discipline of Interest</label>
+                            <select id="inq-scope" class="w-full bg-alabaster border border-sandstone px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-obsidian transition-colors">
+                                <option value="Brand Identity & Logo Design">Brand Identity &amp; Logo Design</option>
+                                <option value="Editorial Poster & Print Collateral">Editorial Poster &amp; Print Collateral</option>
+                                <option value="Social Media & Digital Campaign">Social Media &amp; Digital Campaign</option>
+                                <option value="General Creative Collaboration">General Creative Collaboration</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="inq-message" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal mb-2">Brief Overview</label>
+                            <textarea id="inq-message" rows="3" required class="w-full bg-alabaster border border-sandstone px-4 py-3 text-sm text-obsidian focus:outline-none focus:border-obsidian transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-obsidian text-alabaster text-xs uppercase tracking-[0.22em] font-medium hover:bg-charcoal transition-colors">
+                            Compose &amp; Send Inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================================
+         EDITORIAL PROJECT INSPECTION MODAL
+    ========================================================================== -->
+    <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden bg-obsidian/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-alabaster max-w-2xl w-full hairline-all p-7 sm:p-10 my-8 relative">
+            <div class="flex items-center justify-between pb-4 mb-6 hairline-b">
+                <span id="modal-plate" class="text-[11px] font-mono uppercase tracking-widest text-taupe">Plate 01</span>
+                <button onclick="closeProjectModal()" class="text-xs uppercase tracking-[0.2em] text-obsidian hover:text-taupe">
+                    Close [ESC]
+                </button>
+            </div>
+
+            <div class="space-y-5">
+                <div>
+                    <span id="modal-discipline" class="text-xs uppercase tracking-[0.2em] text-taupe block mb-1">Discipline</span>
+                    <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl text-obsidian font-normal">Project Title</h3>
+                </div>
+
+                <p id="modal-summary" class="text-sm sm:text-base text-charcoal leading-relaxed"></p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 hairline-t text-xs">
+                    <div>
+                        <span class="uppercase tracking-[0.18em] text-taupe block mb-1">Art Direction Focus</span>
+                        <p id="modal-direction" class="text-obsidian font-medium"></p>
+                    </div>
+                    <div>
+                        <span class="uppercase tracking-[0.18em] text-taupe block mb-1">Primary Tools</span>
+                        <p id="modal-tools" class="text-obsidian font-medium"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="status-toast" class="fixed bottom-6 right-6 z-50 hidden bg-obsidian text-alabaster px-5 py-3 text-xs uppercase tracking-[0.18em] border border-charcoal">
+        <span id="status-toast-text">Copied to clipboard</span>
+    </div>
+
+    <!-- =========================================================================
+         MINIMALIST EDITORIAL FOOTER
+    ========================================================================== -->
+    <footer class="hairline-t bg-alabaster py-8 px-6 sm:px-10 lg:px-14">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-taupe">
+            <p class="uppercase tracking-[0.18em]">© 2026 Mahbub Ahmed — Graphic Designer &amp; Visual Creative</p>
+            <div class="flex items-center gap-6 uppercase tracking-[0.16em]">
+                <a href="https://github.com/ahmedmahbub2007business-hue" target="_blank" rel="noopener noreferrer" class="hover:text-obsidian">GitHub</a>
+                <a href="https://mahbubcraft.netlify.app/" target="_blank" rel="noopener noreferrer" class="hover:text-obsidian">Portfolio</a>
+                <a href="#top" class="hover:text-obsidian">Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         PORTFOLIO INTERACTION SCRIPT
+    ========================================================================== -->
+    <script>
+        // Project Plate Specifications for Detail Inspection
+        const PROJECT_ARCHIVE = [
+            {
+                plate: 'Plate 01 / Concept Identity',
+                discipline: 'Brand Identity System',
+                title: 'Premium Brand Identity Design — Vespera',
+                summary: 'Developed around classical architectural proportions, the Vespera identity pairs a high-contrast editorial serif wordmark with an octagonal structural emblem. Designed to translate seamlessly from embossed cotton stationery to architectural signage.',
+                direction: 'Proportional geometry, restrained neutral contrast, and timeless serif authority.',
+                tools: 'Adobe Illustrator, Adobe Photoshop'
+            },
+            {
+                plate: 'Plate 02 / Corporate Identity',
+                discipline: 'Logomark & Geometric Grid',
+                title: 'Corporate Logo Design — Monolith Capital',
+                summary: 'An interlocking architectural M-monogram engineered on a strict modular grid. Built to maintain crisp legibility at small digital favicon scales as well as large-format corporate architectural applications.',
+                direction: 'Structural permanence, balanced stroke weight, and monochrome clarity.',
+                tools: 'Adobe Illustrator'
+            },
+            {
+                plate: 'Plate 03 / Digital Campaign',
+                discipline: 'Social Media Campaign Design',
+                title: 'Social Media Campaign Design — Capsule Editorial',
+                summary: 'A cohesive multi-slide campaign system created for digital storytelling. Uses consistent margins, editorial serif pull-quotes, and warm alabaster-and-obsidian pacing to stand apart from noisy social feeds.',
+                direction: 'Editorial pacing, visual continuity across slides, and clear typographic hierarchy.',
+                tools: 'Adobe Photoshop, Adobe Illustrator, Canva'
+            },
+            {
+                plate: 'Plate 04 / Exhibition Print',
+                discipline: 'Editorial Poster Design',
+                title: 'Editorial Poster Design — Swiss Typography & Form',
+                summary: 'An A-series exhibition poster investigating asymmetric balance, stark black-on-alabaster contrast, and disciplined typographic alignment inspired by International Typographic Style.',
+                direction: 'Asymmetric tension, negative space mastery, and high-impact display type.',
+                tools: 'Adobe Illustrator, Adobe Photoshop'
+            },
+            {
+                plate: 'Plate 05 / Print Collateral',
+                discipline: 'Business Card Design',
+                title: 'Business Card Design — Aurelia Bespoke Interiors',
+                summary: 'Duplex print stationery pairing deep obsidian stock on the brand side with warm unbleached paper on the contact side. Every line of text is anchored to a clean baseline grid.',
+                direction: 'Tactile contrast, generous breathing room, and effortless readability.',
+                tools: 'Adobe Illustrator'
+            },
+            {
+                plate: 'Plate 06 / Promotional Print',
+                discipline: 'Marketing Flyer Design',
+                title: 'Marketing Flyer Design — Seasonal Roastery Monograph',
+                summary: 'A structured promotional print piece organizing tasting notes, origin details, and seasonal offerings into an editorial two-column composition that guides the reader naturally from headline to callout.',
+                direction: 'Modular grid hierarchy and calm, appetizing editorial storytelling.',
+                tools: 'Adobe Illustrator, Canva'
+            },
+            {
+                plate: 'Plate 07 / Commercial Visual',
+                discipline: 'Product Advertisement Design',
+                title: 'Product Advertisement Design — Chronograph 01',
+                summary: 'A dark-field luxury product advertisement designed to highlight precision engineering. Subtle warm metallic accents frame the product silhouette while crisp typography anchors the composition.',
+                direction: 'Low-key lighting contrast, focal isolation, and refined copy placement.',
+                tools: 'Adobe Photoshop, Adobe Illustrator'
+            },
+            {
+                plate: 'Plate 08 / Digital Editorial',
+                discipline: 'Digital Creative Design',
+                title: 'Digital Creative Design — Kinetix Architecture Journal',
+                summary: 'A digital lookbook and feature layout bringing classical book-design discipline to screen formats, balancing strong architectural imagery with measured column widths.',
+                direction: 'Screen-adapted editorial grid, balanced whitespace, and crisp hierarchy.',
+                tools: 'Adobe Photoshop, Adobe Illustrator'
+            }
+        ];
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileNav.classList.toggle('hidden');
+            mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        function closeMobileMenu() {
+            mobileNav.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        // Category Filtering for Selected Work
+        function filterProjects(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-obsidian', 'text-alabaster', 'font-medium');
+                    btn.classList.remove('border', 'border-sandstone', 'text-charcoal');
+                } else {
+                    btn.classList.remove('bg-obsidian', 'text-alabaster', 'font-medium');
+                    btn.classList.add('border', 'border-sandstone', 'text-charcoal');
+                }
+            });
+
+            const articles = document.querySelectorAll('#projects-grid article');
+            articles.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Modal Controls
+        function openProjectModal(index) {
+            const item = PROJECT_ARCHIVE[index];
+            if (!item) return;
+            document.getElementById('modal-plate').innerText = item.plate;
+            document.getElementById('modal-discipline').innerText = item.discipline;
+            document.getElementById('modal-title').innerText = item.title;
+            document.getElementById('modal-summary').innerText = item.summary;
+            document.getElementById('modal-direction').innerText = item.direction;
+            document.getElementById('modal-tools').innerText = item.tools;
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeProjectModal();
+        });
+
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+        });
+
+        // Copy Email Utility (Iframe-safe)
+        function copyEmailAddress() {
+            const email = 'ahmedmahbub2007business@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showStatusToast('Email copied to clipboard');
+        }
+
+        // Direct Mailto Composition Handler
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('inq-name').value.trim();
+            const email = document.getElementById('inq-email').value.trim();
+            const scope = document.getElementById('inq-scope').value;
+            const message = document.getElementById('inq-message').value.trim();
+
+            const subject = encodeURIComponent(`Design Inquiry: ${scope} — ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nDiscipline: ${scope}\n\nProject Brief:\n${message}`);
+            window.location.href = `mailto:ahmedmahbub2007business@gmail.com?subject=${subject}&body=${body}`;
+            showStatusToast('Opening your default email client');
+        }
+
+        function showStatusToast(text) {
+            const toast = document.getElementById('status-toast');
+            document.getElementById('status-toast-text').innerText = text;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+    </script>
+</body>
+</html>
